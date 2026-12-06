@@ -11,7 +11,7 @@
   <modules>
     <module>mitix-ai-dependencies</module>
     <module>mitix-langchain4j</module>
-    <module>mitix-react-agent</module>
+    <module>mitix-ai-agent</module>
   </modules>
 
   <properties>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+  <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+
+  <springProperty scope="context" name="springAppName" source="spring.application.name"/>
+  <springProperty scope="context" name="logPath" source="logging.file.path" defaultValue="logs"/>
+
+  <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{30} - [%method,%line] %X{dd.service} %X{dd.trace_id} %X{dd.span_id} -
+        %msg%n
+      </pattern>
+    </encoder>
+  </appender>
+
+  <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>${logPath}/${springAppName}.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+      <maxFileSize>100MB</maxFileSize>
+      <maxHistory>2</maxHistory>
+      <totalSizeCap>2GB</totalSizeCap>
+      <fileNamePattern>${logPath}/${springAppName}_%d{yyyy-MM-dd}.log.%i.gz</fileNamePattern>
+    </rollingPolicy>
+    <encoder>
+      <charset>utf-8</charset>
+      <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{30} - [%method,%line] %X{dd.service} %X{dd.trace_id}
+        %X{dd.span_id} - %msg%n
+      </pattern>
+    </encoder>
+  </appender>
+  <!-- RocketMQ 日志配置 -->
+  <appender name="ROCKETMQ_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <!-- 设置 RocketMQ 日志文件路径 -->
+    <file>${logPath}/rocketmq.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+      <!-- 设置最大文件大小为 1MB -->
+      <maxFileSize>1MB</maxFileSize>
+      <!-- 最多保留 1 个历史日志文件 -->
+      <maxHistory>1</maxHistory>
+      <!-- 总大小不超过 200MB -->
+      <totalSizeCap>1MB</totalSizeCap>
+      <!-- 文件命名格式，按日期和编号滚动 -->
+      <fileNamePattern>${logPath}/rocketmq_%d{yyyy-MM-dd}.log.%i.gz</fileNamePattern>
+    </rollingPolicy>
+    <encoder>
+      <charset>utf-8</charset>
+      <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{30} - %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <root level="info">
+    <appender-ref ref="STDOUT"/>
+  </root>
+
+  <!-- 配置 RocketMQ 客户端日志输出到统一的日志文件夹 -->
+  <logger name="org.apache.rocketmq" level="info">
+    <appender-ref ref="ROCKETMQ_FILE"/>
+  </logger>
+  <!-- 配置 http请求日志跟踪 -->
+  <logger name="org.zalando.logbook" level="trace">
+    <appender-ref ref="STDOUT"/>
+  </logger>
+</configuration>

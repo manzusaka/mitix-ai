@@ -1,0 +1,14 @@
+server:
+  port: 18080
+
+spring:
+  ai:
+    dashscope:
+      enabled: false
+
+app:
+  agent-api:
+    base-url: https://ark.cn-beijing.volces.com/api/plan/v3
+    api-key: ${ARK_API_KEY}
+    model-id: kimi-k3.1-pro
+
