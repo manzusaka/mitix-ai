@@ -1,0 +1,16 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: mitix-react-agent
+
+mitix:
+  react-agent:
+    base-url: ${MITIX_AGENT_BASE_URL:https://api.openai.com/v1}
+    api-key: ${MITIX_AGENT_API_KEY:}
+    model-name: ${MITIX_AGENT_MODEL:gpt-4o-mini}
+    temperature: 0.2
+    timeout: 60s
+    max-retries: 1
+    max-steps: 6
