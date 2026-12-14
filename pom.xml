@@ -12,6 +12,7 @@
     <module>mitix-ai-dependencies</module>
     <module>mitix-langchain4j</module>
     <module>mitix-ai-agent</module>
+    <module>mitix-ai-manus</module>
   </modules>
 
   <properties>
